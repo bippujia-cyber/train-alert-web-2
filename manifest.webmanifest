@@ -1,0 +1,10 @@
+{
+  "name": "乗り過ごし防止アラート",
+  "short_name": "降車アラート",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0f172a",
+  "lang": "ja",
+  "description": "目的地付近でバイブと通知を行うWebアプリ"
+}

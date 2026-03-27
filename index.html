@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>乗り過ごし防止アラート</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./style.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <main class="container">
+      <h1>乗り過ごし防止アラート</h1>
+      <p class="desc">目的地に近づいたらバイブ・音・通知でお知らせします。</p>
+
+      <section class="card">
+        <h2>1) 目的地を設定</h2>
+        <div class="stack">
+          <label>
+            駅名・地名で検索
+            <div class="row">
+              <input id="placeQuery" type="text" placeholder="例: 新宿駅 / Shinjuku Station" />
+              <button id="searchPlaceBtn" type="button">検索</button>
+            </div>
+          </label>
+          <div id="searchMeta" class="small muted">候補をタップして目的地に設定できます。</div>
+          <ul id="searchResults" class="results" aria-live="polite"></ul>
+        </div>
+
+        <div class="mapWrap">
+          <div class="small muted">地図をタップ、またはピンをドラッグして目的地を設定</div>
+          <div id="map" class="map" role="application" aria-label="目的地を選ぶ地図"></div>
+        </div>
+
+        <div class="grid2">
+          <label>
+            緯度 (latitude)
+            <input id="destLat" type="number" step="any" placeholder="例: 35.681236" />
+          </label>
+          <label>
+            経度 (longitude)
+            <input id="destLng" type="number" step="any" placeholder="例: 139.767125" />
+          </label>
+        </div>
+        <button id="saveDestinationBtn">目的地を保存</button>
+      </section>
+
+      <section class="card">
+        <h2>2) 通知条件を設定</h2>
+        <label>
+          通知距離 (m)
+          <input id="radiusMeters" type="number" min="100" max="3000" step="50" value="800" />
+        </label>
+        <div class="toggles">
+          <label><input id="vibrateEnabled" type="checkbox" checked /> バイブ</label>
+          <label><input id="soundEnabled" type="checkbox" checked /> 音</label>
+          <label><input id="notificationEnabled" type="checkbox" checked /> 通知</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3) 監視開始</h2>
+        <div class="actions">
+          <button id="startBtn" class="primary">監視スタート</button>
+          <button id="stopBtn">停止</button>
+          <button id="testAlertBtn">テスト通知</button>
+        </div>
+        <p id="status" class="status">待機中</p>
+        <ul class="metrics">
+          <li>現在地: <span id="currentPos">-</span></li>
+          <li>目的地: <span id="destinationPos">-</span></li>
+          <li>距離: <strong id="distanceText">-</strong></li>
+          <li>監視状態: <span id="watchState">停止中</span></li>
+        </ul>
+      </section>
+
+      <section class="card tips">
+        <h2>iPhoneで使うコツ</h2>
+        <ul>
+          <li>Safariで開き、位置情報を「許可」にしてください。</li>
+          <li>「ホーム画面に追加」すると使いやすくなります。</li>
+          <li>低電力モードやバッテリー最適化で位置更新が遅くなる場合があります。</li>
+        </ul>
+        <p class="small muted warn">※iPhoneではWebのバックグラウンド位置監視はOS制約で止まることがあります。重要用途は標準「時計」アラーム併用を推奨します。</p>
+      </section>
+
+      <section class="card">
+        <h2>iPhone通知チェック</h2>
+        <ul id="envChecklist" class="metrics"></ul>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
